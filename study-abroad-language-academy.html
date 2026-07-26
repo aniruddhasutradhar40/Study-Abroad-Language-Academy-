@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Abroad Language Academy — English, Japanese, Korean, German</title>
+<meta name="description" content="Study Abroad Language Academy — learn English, Japanese, Korean and German for study, work and life abroad.">
+<style>
+  :root{
+    --paper:#FFFFFF;
+    --paper-tint:#FFFBF0;
+    --ink:#17181C;
+    --charcoal:#2E2F33;
+    --charcoal-2:#1B1C20;
+    --muted:#6B6C72;
+    --line:#ECECEE;
+    --yellow:#FFC53D;
+    --yellow-light:#FFE49A;
+    --yellow-deep:#F2A60A;
+    --display: 'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+    --body: -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+    --mono: ui-monospace,'SF Mono','Cascadia Code','Segoe UI Mono',Menlo,Consolas,monospace;
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+
+  ::selection{background:var(--yellow);color:var(--ink);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--charcoal);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  /* ---------- topbar ---------- */
+  .topband{
+    background:linear-gradient(135deg,var(--yellow-light) 0%, var(--yellow) 55%, var(--yellow-deep) 100%);
+    border-bottom:1px solid rgba(0,0,0,0.06);
+  }
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 0;
+    gap:24px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .brand-mark{width:44px;height:44px;flex:0 0 auto;}
+  .brand-word{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:1.18rem;
+    letter-spacing:0.01em;
+    line-height:1.1;
+    color:var(--ink);
+  }
+  .brand-word small{
+    display:block;
+    font-family:var(--mono);
+    font-weight:500;
+    font-size:0.62rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--charcoal);
+    opacity:0.75;
+    margin-top:3px;
+  }
+  nav{display:flex;align-items:center;gap:30px;}
+  nav a{
+    font-size:0.88rem;
+    font-weight:600;
+    color:var(--ink);
+    position:relative;
+    padding:4px 0;
+  }
+  nav a::after{
+    content:"";
+    position:absolute;left:0;right:100%;bottom:-2px;
+    height:2px;background:var(--ink);
+    transition:right 0.28s ease;
+  }
+  nav a:hover::after{right:0;}
+  .navlinks{display:flex;gap:26px;}
+  .cta-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--ink);
+    color:var(--paper);
+    padding:11px 20px;
+    border-radius:999px;
+    font-size:0.85rem;
+    font-weight:700;
+    white-space:nowrap;
+    box-shadow:0 1px 0 rgba(0,0,0,0.15) inset;
+    transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  }
+  .cta-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 18px -6px rgba(0,0,0,0.35);
+    background:var(--charcoal-2);
+  }
+  .menu-toggle{display:none;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    padding:88px 0 96px;
+  }
+  .hero-blob{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(60px);
+    opacity:0.55;
+    z-index:0;
+    pointer-events:none;
+  }
+  .hero-blob.b1{
+    width:420px;height:420px;
+    background:radial-gradient(circle at 30% 30%, var(--yellow-light), transparent 70%);
+    top:-140px;right:-100px;
+    animation:float1 14s ease-in-out infinite;
+  }
+  .hero-blob.b2{
+    width:280px;height:280px;
+    background:radial-gradient(circle at 40% 40%, var(--yellow), transparent 70%);
+    bottom:-100px;left:-80px;
+    opacity:0.35;
+    animation:float2 17s ease-in-out infinite;
+  }
+  @keyframes float1{
+    0%,100%{transform:translate(0,0);}
+    50%{transform:translate(-24px,26px);}
+  }
+  @keyframes float2{
+    0%,100%{transform:translate(0,0);}
+    50%{transform:translate(20px,-18px);}
+  }
+  .hero-grid{
+    position:relative;
+    z-index:1;
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--yellow-deep);
+    font-weight:700;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px;height:7px;border-radius:50%;
+    background:var(--yellow-deep);
+  }
+  .hero h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(2.3rem, 4.2vw, 3.55rem);
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    max-width:11.5ch;
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--yellow-deep);
+    -webkit-text-stroke:0;
+  }
+  .hero p.lede{
+    margin-top:22px;
+    font-size:1.06rem;
+    color:var(--muted);
+    max-width:46ch;
+  }
+  .hero-actions{
+    margin-top:32px;
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:13px 24px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:0.92rem;
+    transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+    border:1.5px solid transparent;
+  }
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .btn-primary:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 20px -8px rgba(0,0,0,0.4);
+  }
+  .btn-ghost{
+    border-color:var(--ink);
+    color:var(--ink);
+    background:transparent;
+  }
+  .btn-ghost:hover{
+    background:var(--ink);
+    color:var(--paper);
+    transform:translateY(-2px);
+  }
+  .lang-chips{
+    margin-top:34px;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .lang-chip{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    font-weight:600;
+    letter-spacing:0.05em;
+    padding:7px 12px;
+    border-radius:8px;
+    background:var(--paper-tint);
+    border:1px solid var(--line);
+    color:var(--charcoal);
+  }
+
+  /* hero visual: two speech bubbles echoing the logo */
+  .hero-visual{
+    position:relative;
+    height:400px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .bubble{
+    position:absolute;
+    border-radius:50% 50% 50% 6px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 24px 48px -16px rgba(0,0,0,0.28);
+  }
+  .bubble-yellow{
+    width:220px;height:220px;
+    background:linear-gradient(150deg,var(--yellow-light),var(--yellow-deep));
+    top:36px;left:24px;
+    z-index:2;
+    animation:bob1 6s ease-in-out infinite;
+  }
+  .bubble-dark{
+    width:196px;height:196px;
+    background:linear-gradient(150deg,var(--charcoal),var(--charcoal-2));
+    bottom:24px;right:14px;
+    z-index:1;
+    animation:bob2 7s ease-in-out infinite;
+  }
+  @keyframes bob1{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-10px) rotate(-2deg);}
+  }
+  @keyframes bob2{
+    0%,100%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(10px) rotate(2deg);}
+  }
+  .bubble-glyph{
+    font-family:var(--display);
+    font-weight:700;
+    color:#fff;
+    font-size:5rem;
+    line-height:1;
+    transition:opacity 0.35s ease, transform 0.35s ease;
+  }
+  .bubble-glyph.swap{opacity:0;transform:translateY(6px) scale(0.92);}
+  .bubble-cue{
+    position:absolute;
+    font-family:var(--mono);
+    font-size:0.62rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:6px 10px;
+    border-radius:999px;
+    box-shadow:0 6px 14px -6px rgba(0,0,0,0.15);
+  }
+  .bubble-cue.c1{top:8px;right:18px;z-index:3;}
+  .bubble-cue.c2{bottom:8px;left:6px;z-index:3;}
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  section{padding:96px 0;}
+  .section-tint{background:var(--paper-tint);}
+  .section-head{
+    max-width:640px;
+    margin-bottom:52px;
+  }
+  .section-eyebrow{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--yellow-deep);
+    font-weight:700;
+    margin-bottom:12px;
+  }
+  .section-head h2{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(1.7rem,2.6vw,2.35rem);
+    letter-spacing:-0.01em;
+    line-height:1.16;
+  }
+  .section-head p{
+    margin-top:14px;
+    color:var(--muted);
+    font-size:1rem;
+    max-width:52ch;
+  }
+
+  /* ---------- languages grid ---------- */
+  .lang-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+  }
+  .lang-card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:26px 22px 24px;
+    transition:transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+  .lang-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 34px -18px rgba(0,0,0,0.28);
+    border-color:transparent;
+  }
+  .lang-glyph{
+    font-family:var(--display);
+    font-size:2.4rem;
+    font-weight:700;
+    width:56px;height:56px;
+    border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(150deg,var(--yellow-light),var(--yellow));
+    color:var(--ink);
+    margin-bottom:18px;
+  }
+  .lang-card h3{
+    font-family:var(--display);
+    font-size:1.18rem;
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .lang-card .lang-for{
+    font-family:var(--mono);
+    font-size:0.68rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--yellow-deep);
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .lang-card p{
+    color:var(--muted);
+    font-size:0.9rem;
+  }
+
+  /* ---------- who we teach ---------- */
+  .who-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .who-card{
+    background:var(--paper);
+    border-radius:18px;
+    padding:30px 26px;
+    border:1px solid var(--line);
+    transition:transform 0.28s ease, box-shadow 0.28s ease;
+  }
+  .who-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 20px 34px -18px rgba(0,0,0,0.22);
+  }
+  .who-mark{
+    font-family:var(--mono);
+    font-size:0.72rem;
+    font-weight:700;
+    letter-spacing:0.1em;
+    color:var(--charcoal);
+    background:var(--yellow-light);
+    display:inline-block;
+    padding:5px 10px;
+    border-radius:7px;
+    margin-bottom:16px;
+  }
+  .who-card h3{
+    font-family:var(--display);
+    font-size:1.24rem;
+    margin-bottom:10px;
+  }
+  .who-card p{color:var(--muted);font-size:0.93rem;}
+
+  /* ---------- why us ---------- */
+  .why-list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+  }
+  .why-item{
+    background:var(--paper);
+    padding:28px 26px;
+    transition:background 0.25s ease;
+  }
+  .why-item:hover{background:var(--paper-tint);}
+  .why-item h4{
+    font-family:var(--display);
+    font-size:1.05rem;
+    font-weight:700;
+    margin-bottom:8px;
+  }
+  .why-item p{color:var(--muted);font-size:0.9rem;}
+
+  /* ---------- community ---------- */
+  .community-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:16px;
+  }
+  .community-card{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    padding:24px;
+    border-radius:16px;
+    border:1px solid var(--line);
+    background:var(--paper);
+    transition:transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .community-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 18px 30px -18px rgba(0,0,0,0.25);
+    border-color:transparent;
+  }
+  .community-icon{
+    width:38px;height:38px;
+    border-radius:10px;
+    background:var(--ink);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .community-icon svg{width:19px;height:19px;fill:var(--yellow);}
+  .community-card h4{font-family:var(--display);font-size:1rem;font-weight:700;}
+  .community-card span{
+    font-size:0.85rem;color:var(--muted);
+  }
+  .community-card .go{
+    margin-top:auto;
+    font-family:var(--mono);
+    font-size:0.72rem;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--yellow-deep);
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .community-card .go svg{width:12px;height:12px;fill:currentColor;transition:transform 0.2s ease;}
+  .community-card:hover .go svg{transform:translateX(3px);}
+
+  /* ---------- cta band ---------- */
+  .cta-band{
+    background:linear-gradient(135deg,var(--charcoal-2),var(--charcoal));
+    border-radius:26px;
+    padding:56px 48px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:32px;
+    flex-wrap:wrap;
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-band::after{
+    content:"";
+    position:absolute;
+    width:260px;height:260px;
+    right:-70px;top:-90px;
+    background:radial-gradient(circle,var(--yellow) 0%, transparent 70%);
+    opacity:0.35;
+  }
+  .cta-band h3{
+    font-family:var(--display);
+    color:#fff;
+    font-size:clamp(1.5rem,2.4vw,2rem);
+    max-width:16ch;
+    position:relative;z-index:1;
+  }
+  .cta-band p{
+    color:#c9cad0;
+    margin-top:10px;
+    max-width:38ch;
+    position:relative;z-index:1;
+  }
+  .cta-band .btn-primary{
+    background:var(--yellow);
+    color:var(--ink);
+    position:relative;z-index:1;
+  }
+  .cta-band .btn-primary:hover{
+    background:var(--yellow-light);
+  }
+
+  /* ---------- footer ---------- */
+  footer{
+    border-top:1px solid var(--line);
+    padding:48px 0 32px;
+  }
+  .footer-grid{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:32px;
+    flex-wrap:wrap;
+  }
+  .footer-brand{display:flex;align-items:center;gap:10px;}
+  .footer-brand .brand-mark{width:34px;height:34px;}
+  .footer-brand span{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:1rem;
+  }
+  .footer-links{
+    display:flex;
+    gap:28px;
+    flex-wrap:wrap;
+  }
+  .footer-col h5{
+    font-family:var(--mono);
+    font-size:0.68rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:12px;
+  }
+  .footer-col a{
+    display:block;
+    font-size:0.88rem;
+    color:var(--ink);
+    margin-bottom:8px;
+    transition:color 0.2s ease;
+  }
+  .footer-col a:hover{color:var(--yellow-deep);}
+  .footer-bottom{
+    margin-top:40px;
+    padding-top:24px;
+    border-top:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    font-size:0.8rem;
+    color:var(--muted);
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{height:300px;order:-1;}
+    .lang-grid{grid-template-columns:repeat(2,1fr);}
+    .who-grid{grid-template-columns:1fr;}
+    .why-list{grid-template-columns:1fr;}
+    .community-grid{grid-template-columns:repeat(2,1fr);}
+    nav .navlinks{display:none;}
+  }
+  @media (max-width:560px){
+    .lang-grid{grid-template-columns:1fr;}
+    .community-grid{grid-template-columns:1fr;}
+    section{padding:64px 0;}
+    .cta-band{padding:36px 26px;flex-direction:column;align-items:flex-start;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topband">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top" aria-label="Study Abroad Language Academy — home">
+        <svg class="brand-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="38" cy="38" r="30" fill="#17181C"/>
+          <path d="M62 42 a26 26 0 1 1 -24 -34 a26 26 0 0 1 24 34 z" fill="#17181C" opacity="0"/>
+          <circle cx="38" cy="38" r="30" fill="#FFC53D"/>
+          <text x="38" y="49" font-family="Georgia, serif" font-weight="700" font-size="34" fill="#17181C" text-anchor="middle">A</text>
+          <circle cx="66" cy="60" r="27" fill="#232427"/>
+          <text x="66" y="70" font-family="Georgia, serif" font-weight="700" font-size="26" fill="#FFDE7A" text-anchor="middle">文</text>
+        </svg>
+        <span class="brand-word">Study Abroad<small>Language Academy</small></span>
+      </a>
+      <nav>
+        <div class="navlinks">
+          <a href="#languages">Languages</a>
+          <a href="#who">Who it's for</a>
+          <a href="#why">Why us</a>
+          <a href="#community">Community</a>
+        </div>
+        <a class="cta-btn" href="https://wa.me/8801570219399" target="_blank" rel="noopener">Join Class</a>
+      </nav>
+    </header>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-blob b1"></div>
+    <div class="hero-blob b2"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">English · Japanese · Korean · German</div>
+        <h1>Speak the language of where you're <em>going next.</em></h1>
+        <p class="lede">Study Abroad Language Academy trains students, professionals and workers to study, work and live abroad — real conversation, exam-focused prep, and a community that keeps you accountable.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wa.me/8801570219399" target="_blank" rel="noopener">Join Class</a>
+          <a class="btn btn-ghost" href="#languages">See languages</a>
+        </div>
+        <div class="lang-chips">
+          <span class="lang-chip">EN — English</span>
+          <span class="lang-chip">JP — 日本語</span>
+          <span class="lang-chip">KR — 한국어</span>
+          <span class="lang-chip">DE — Deutsch</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <span class="bubble-cue c1">01 — you speak</span>
+        <div class="bubble bubble-yellow"><span class="bubble-glyph" id="glyphA">A</span></div>
+        <div class="bubble bubble-dark"><span class="bubble-glyph" id="glyphB" style="font-size:4.2rem;">文</span></div>
+        <span class="bubble-cue c2">02 — they understand</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section id="languages">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">Programs</div>
+        <h2>Four languages, four different roads abroad.</h2>
+        <p>Each course is built around where that language actually takes you — a visa route, an exam, a workplace.</p>
+      </div>
+      <div class="lang-grid">
+        <div class="lang-card reveal">
+          <div class="lang-glyph">Aa</div>
+          <div class="lang-for">Study · Career · IELTS-ready</div>
+          <h3>English</h3>
+          <p>Spoken fluency and IELTS-focused foundations for university admissions and international workplaces.</p>
+        </div>
+        <div class="lang-card reveal">
+          <div class="lang-glyph">あ</div>
+          <div class="lang-for">JLPT · Work in Japan</div>
+          <h3>Japanese</h3>
+          <p>From hiragana to conversation, with JLPT preparation for students and job-seekers headed to Japan.</p>
+        </div>
+        <div class="lang-card reveal">
+          <div class="lang-glyph">한</div>
+          <div class="lang-for">TOPIK · EPS route</div>
+          <h3>Korean</h3>
+          <p>Hangul basics through TOPIK-level fluency, built for the EPS and study routes into Korea.</p>
+        </div>
+        <div class="lang-card reveal">
+          <div class="lang-glyph">Ä</div>
+          <div class="lang-for">Goethe · Ausbildung</div>
+          <h3>German</h3>
+          <p>A1 to B2 progression aimed at Ausbildung, higher study and skilled-work pathways to Germany.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE TEACH -->
+  <section id="who" class="section-tint">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">Who it's for</div>
+        <h2>Built for three different starting points.</h2>
+        <p>Whichever stage you're at, the class is paced around your actual goal — not a generic syllabus.</p>
+      </div>
+      <div class="who-grid">
+        <div class="who-card reveal">
+          <span class="who-mark">STUDENTS</span>
+          <h3>Preparing for admission</h3>
+          <p>University-bound learners building the language score and confidence a foreign admission requires.</p>
+        </div>
+        <div class="who-card reveal">
+          <span class="who-mark">PROFESSIONALS</span>
+          <h3>Moving for a career</h3>
+          <p>Working professionals sharpening business-level fluency for interviews, relocation and remote-first teams.</p>
+        </div>
+        <div class="who-card reveal">
+          <span class="who-mark">WORKERS</span>
+          <h3>Headed for employment abroad</h3>
+          <p>Jobseekers preparing for exam-gated work routes like EPS-TOPIK or Ausbildung language requirements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">Why this academy</div>
+        <h2>What actually makes a language stick.</h2>
+      </div>
+      <div class="why-list reveal">
+        <div class="why-item">
+          <h4>Goal-first curriculum</h4>
+          <p>Every course is mapped to a real destination — an exam, a visa category or a workplace — not a generic textbook order.</p>
+        </div>
+        <div class="why-item">
+          <h4>Small, live batches</h4>
+          <p>Classes stay conversational in size, so speaking practice happens every session, not just on paper.</p>
+        </div>
+        <div class="why-item">
+          <h4>Exam-aware instructors</h4>
+          <p>Teachers who understand IELTS, JLPT, TOPIK and Goethe formats guide you toward the score you actually need.</p>
+        </div>
+        <div class="why-item">
+          <h4>A community that continues</h4>
+          <p>An active learner community keeps practice going between classes, long after the course itself ends.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="community" class="section-tint">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="section-eyebrow">Stay connected</div>
+        <h2>Find us where you already are.</h2>
+        <p>Free tips, class updates and a place to practice with other learners heading the same direction.</p>
+      </div>
+      <div class="community-grid">
+        <a class="community-card reveal" href="https://wa.me/8801570219399" target="_blank" rel="noopener">
+          <div class="community-icon"><svg viewBox="0 0 24 24"><path d="M12 0C5.7 0 .6 5.1.6 11.4c0 2 .5 4 1.5 5.7L0 24l7.1-2c1.6.9 3.4 1.3 5.2 1.3 6.3 0 11.4-5.1 11.4-11.4S18.3 0 12 0zm6.6 16.3c-.3.8-1.6 1.5-2.2 1.6-.6.1-1.3.2-4.2-.9-3.5-1.4-5.8-5-6-5.2-.2-.2-1.4-1.9-1.4-3.6s.9-2.6 1.2-2.9c.3-.3.6-.4.9-.4h.6c.2 0 .5 0 .7.5.3.7.9 2.3 1 2.5.1.2.1.4 0 .6-.1.2-.2.4-.4.6l-.5.6c-.2.2-.4.4-.2.7.2.3 1 1.6 2.1 2.6 1.4 1.3 2.6 1.7 3 1.9.3.2.5.1.7-.1l1-1.1c.3-.3.5-.3.8-.2.3.1 2 1 2.4 1.1.3.2.5.2.6.4.1.2.1 1-.2 1.8z"/></svg></div>
+          <h4>WhatsApp</h4>
+          <span>Message us to join a class</span>
+          <span class="go">Chat now <svg viewBox="0 0 12 12"><path d="M1 6h9M6 1l5 5-5 5"/></svg></span>
+        </a>
+        <a class="community-card reveal" href="https://www.facebook.com/studyabroadlanguage" target="_blank" rel="noopener">
+          <div class="community-icon"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg></div>
+          <h4>Facebook Page</h4>
+          <span>Class updates, tips & schedules</span>
+          <span class="go">Visit page <svg viewBox="0 0 12 12"><path d="M1 6h9M6 1l5 5-5 5"/></svg></span>
+        </a>
+        <a class="community-card reveal" href="https://facebook.com/groups/1366771902254339/" target="_blank" rel="noopener">
+          <div class="community-icon"><svg viewBox="0 0 24 24"><path d="M16 11c1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3 1.3 3 3 3zm-8 0c1.7 0 3-1.3 3-3S9.7 5 8 5 5 6.3 5 8s1.3 3 3 3zm0 2c-2.3 0-7 1.2-7 3.5V19h9v-2.5c0-1 .4-2.1 1.4-2.9C10.6 13.2 9.1 13 8 13zm8 0c-.3 0-.6 0-1 .1 1 .8 1.6 1.9 1.6 3V19h6.4v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg></div>
+          <h4>Community Group</h4>
+          <span>Practice with fellow learners</span>
+          <span class="go">Join group <svg viewBox="0 0 12 12"><path d="M1 6h9M6 1l5 5-5 5"/></svg></span>
+        </a>
+        <a class="community-card reveal" href="https://www.linkedin.com/company/study-abroad-language-academy/" target="_blank" rel="noopener">
+          <div class="community-icon"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.9 3.9 6 2.5 6S0 4.9 0 3.5 1.1 1 2.5 1s2.48 1.1 2.48 2.5zM.5 8h4V23h-4V8zm7.5 0h3.8v2.1h.05c.53-1 1.83-2.1 3.77-2.1 4.03 0 4.78 2.65 4.78 6.1V23h-4v-6.9c0-1.65-.03-3.77-2.3-3.77-2.3 0-2.66 1.8-2.66 3.65V23h-4V8z"/></svg></div>
+          <h4>LinkedIn</h4>
+          <span>Follow for career-track updates</span>
+          <span class="go">Follow us <svg viewBox="0 0 12 12"><path d="M1 6h9M6 1l5 5-5 5"/></svg></span>
+        </a>
+        <a class="community-card reveal" href="https://youtube.com/@professional_gyan-pg?si=QTUF6ao53J_0AeRc" target="_blank" rel="noopener">
+          <div class="community-icon"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z"/></svg></div>
+          <h4>YouTube</h4>
+          <span>Free lessons & learner stories</span>
+          <span class="go">Watch now <svg viewBox="0 0 12 12"><path d="M1 6h9M6 1l5 5-5 5"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="cta-band reveal">
+        <div>
+          <h3>Ready to start speaking?</h3>
+          <p>Message us on WhatsApp — we'll help you pick the right language and track for your goal.</p>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/8801570219399" target="_blank" rel="noopener">Chat on WhatsApp — +880 1570-219399</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <svg class="brand-mark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="38" cy="38" r="30" fill="#FFC53D"/>
+          <text x="38" y="49" font-family="Georgia, serif" font-weight="700" font-size="34" fill="#17181C" text-anchor="middle">A</text>
+          <circle cx="66" cy="60" r="27" fill="#232427"/>
+          <text x="66" y="70" font-family="Georgia, serif" font-weight="700" font-size="26" fill="#FFDE7A" text-anchor="middle">文</text>
+        </svg>
+        <span>Study Abroad Language Academy</span>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <a href="#languages">Languages</a>
+          <a href="#who">Who it's for</a>
+          <a href="#why">Why us</a>
+        </div>
+        <div class="footer-col">
+          <h5>Connect</h5>
+          <a href="https://wa.me/8801570219399" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="https://www.facebook.com/studyabroadlanguage" target="_blank" rel="noopener">Facebook Page</a>
+          <a href="https://facebook.com/groups/1366771902254339/" target="_blank" rel="noopener">Community Group</a>
+          <a href="https://www.linkedin.com/company/study-abroad-language-academy/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://youtube.com/@professional_gyan-pg?si=QTUF6ao53J_0AeRc" target="_blank" rel="noopener">YouTube</a>
+        </div>
+        <div class="footer-col">
+          <h5>Contact</h5>
+          <a href="mailto:professional.hello.24@gmail.com">professional.hello.24@gmail.com</a>
+          <a href="https://wa.me/8801570219399" target="_blank" rel="noopener">+880 1570-219399</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Study Abroad Language Academy. All rights reserved.</span>
+      <span>English · Japanese · Korean · German</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // scroll reveal
+  (function(){
+    var items = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){
+      items.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.15});
+    items.forEach(function(el){ io.observe(el); });
+  })();
+
+  // hero bubble glyph cycle (mirrors the logo's speech bubbles)
+  (function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduce) return;
+    var a = document.getElementById('glyphA');
+    var b = document.getElementById('glyphB');
+    var seqA = ['A','あ','한','Ä'];
+    var seqB = ['文','訳','譯','Ü'];
+    var i = 0;
+    setInterval(function(){
+      i = (i + 1) % seqA.length;
+      [a,b].forEach(function(el, idx){
+        el.classList.add('swap');
+        setTimeout(function(){
+          el.textContent = idx === 0 ? seqA[i] : seqB[i];
+          el.classList.remove('swap');
+        }, 320);
+      });
+    }, 2600);
+  })();
+</script>
+
+</body>
+</html>
